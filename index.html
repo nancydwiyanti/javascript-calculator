@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Calculator</title>
+</head>
+<style>
+    body {
+        font-family: arial;
+        max-width: 300px;
+        margin: auto;
+        text-align: center;
+        border: 1px solid black;
+        padding-bottom: 50px;
+    }
+
+    input {
+        width: 80%;
+        height: 40px;
+        margin: 2px;
+        font-size: 16px;
+    }
+    button {
+        width: 50px;
+        height: 40px;
+        margin: 4px;
+        font-size: 16px;
+    }
+    .button {
+        background-color: yellowgreen;
+    }
+</style>
+<body>
+    <h1>Calculator</h1>
+    <input type="text" id="display" disabled>
+    <br><br>
+    <button>1</button>
+    <button>2</button>
+    <button>3</button>
+    <button>+</button>
+    <br>
+    <button>4</button>
+    <button>5</button>
+    <button>6</button>
+    <button>-</button>
+    <br>
+    <button>7</button>
+    <button>8</button>
+    <button>9</button>
+    <button>*</button>
+    <br>
+    <button>0</button>
+    <button>00</button>
+    <button>.</button>
+    <button>/</button>
+
+    <button>⌫</button>
+    <button>%</button>
+    <button>C</button>
+    <button class="button">=</button>
+
+   <script>
+    const display = document.getElementById("display");
+    const buttons = document.querySelectorAll("button");
+
+    let current = "";
+
+    function isOperator(char) {
+    return ["+", "-", "*", "/"].includes(char);
+    }
+
+    buttons.forEach(function(button) {
+    button.addEventListener("click", function() {
+    const value = button.textContent;
+
+    if (value === "C") {
+      current = "";
+      display.value = "";
+    }
+
+    else if (value === "⌫") {
+      current = current.slice(0, -1);
+      display.value = current;
+    }
+
+    else if (value === "=") {
+      if (current === "") return;
+
+      try {
+        current = eval(current);
+        display.value = current;
+      } catch {
+        display.value = "Error";
+        current = "";
+      }
+    }
+
+    else if (value === "%") {
+    if (current === "") return;
+    
+    if (isNaN(current)) {
+        display.value = "Error";
+        return;
+      }
+    current = String(Number(current) / 100);
+    display.value = current;
+    }
+
+    else {
+      const lastChar = current.slice(-1);
+
+      if (isOperator(value) && isOperator(lastChar)) {
+        return;
+      }
+
+      current += value;
+      display.value = current;
+    }
+  });
+});
+</script>
+</body>
+</html>
